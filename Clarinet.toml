@@ -1,0 +1,31 @@
+[project]
+name = 'rill'
+description = 'Rill - a constant-product (x*y=k) AMM pool pairing sBTC with native STX on Stacks.'
+authors = []
+telemetry = false
+cache_dir = './.cache'
+
+[[project.requirements]]
+contract_id = 'SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token'
+[contracts.rill-pool]
+path = 'contracts/rill-pool.clar'
+clarity_version = 4
+epoch = 'latest'
+[contracts.rill-agent]
+path = 'contracts/rill-agent.clar'
+clarity_version = 4
+epoch = 'latest'
+[repl.analysis]
+passes = ['check_checker']
+
+[repl.analysis.lints]
+
+[repl.analysis.check_checker]
+strict = false
+trusted_sender = false
+trusted_caller = false
+callee_filter = false
+
+[repl.remote_data]
+enabled = false
+api_url = 'https://api.hiro.so'
